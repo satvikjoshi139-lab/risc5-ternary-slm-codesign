@@ -1,0 +1,38 @@
+﻿{
+    "schema_version":  "1.0",
+    "phase":  "6B",
+    "status":  "PASS",
+    "tools":  {
+                  "iverilog_path":  "D:\\risc5-ternary-slm\\tools\\oss-cad-suite\\bin\\iverilog.exe",
+                  "iverilog_version":  "Icarus Verilog version 14.0 (devel) (s20260301-1810-g6ec4c4148-dirty)",
+                  "vvp_path":  "D:\\risc5-ternary-slm\\tools\\oss-cad-suite\\bin\\vvp.exe"
+              },
+    "commands":  {
+                     "trace_gen":  "gcc -std=c99 -O2 -ID:\\risc5-ternary-slm\\emulator\\oberon-risc-emu\\src verif/emu_trace_gen.c D:\\risc5-ternary-slm\\emulator\\oberon-risc-emu\\src/risc.c D:\\risc5-ternary-slm\\emulator\\oberon-risc-emu\\src/risc-fp.c -o verif/build/emu_trace_gen.exe",
+                     "iverilog_compile":  "D:\\risc5-ternary-slm\\tools\\oss-cad-suite\\bin\\iverilog.exe -g2012 -o D:\\risc5-ternary-slm\\verif\\build\\lockstep.vvp fpga/vendor/RISC5.v verif/lockstep_tb.v",
+                     "vvp_run":  "D:\\risc5-ternary-slm\\tools\\oss-cad-suite\\bin\\vvp.exe D:\\risc5-ternary-slm\\verif\\build\\lockstep.vvp"
+                 },
+    "workloads":  [
+                      {
+                          "name":  "unit_cycle_model",
+                          "steps_compared":  8,
+                          "mismatches":  0,
+                          "final_pc":  "0x109",
+                          "final_cycles":  14
+                      },
+                      {
+                          "name":  "smoke_baseline_mac",
+                          "steps_compared":  64,
+                          "mismatches":  0,
+                          "final_pc":  "0x408",
+                          "final_cycles":  111
+                      },
+                      {
+                          "name":  "smoke_ternary_matmul_free",
+                          "steps_compared":  75,
+                          "mismatches":  0,
+                          "final_pc":  "0x50c",
+                          "final_cycles":  104
+                      }
+                  ]
+}

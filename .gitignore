@@ -18,6 +18,7 @@ emulator/oberon-risc-emu/
 # Portable FPGA toolchain (downloadable via fpga/setup_tools.ps1 -Download)
 tools/
 fpga/build/
+verif/build/
 
 # Large raw datasets & transient logs
 data/raw/

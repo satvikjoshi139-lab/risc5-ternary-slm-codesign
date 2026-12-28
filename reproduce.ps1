@@ -4,7 +4,8 @@ param(
     [switch]$SkipDistill,
     [switch]$SkipE2E,
     [switch]$SkipRiscv,
-    [switch]$SkipFpga
+    [switch]$SkipFpga,
+    [switch]$SkipLockstep
 )
 $ErrorActionPreference = "Stop"
 
@@ -60,6 +61,20 @@ if (-not $SkipFpga) {
     }
 } else {
     Write-Host "[reproduce] Skipping fpga/synth.ps1 (-SkipFpga)"
+}
+
+if (-not $SkipLockstep) {
+    $LocalIver = "$Root\tools\oss-cad-suite\bin\iverilog.exe"
+    if ((Get-Command iverilog -ErrorAction SilentlyContinue) -or (Test-Path $LocalIver)) {
+        & "$Root\verif\run_lockstep.ps1"
+        if ($LASTEXITCODE -ne 0) { throw "verif/run_lockstep.ps1 failed" }
+        & "$Root\verif\validate_lockstep.ps1"
+        if ($LASTEXITCODE -ne 0) { throw "verif/validate_lockstep.ps1 failed" }
+    } else {
+        Write-Host "[reproduce] Skipping Phase 6B lockstep verification (iverilog not installed)."
+    }
+} else {
+    Write-Host "[reproduce] Skipping verif/run_lockstep.ps1 (-SkipLockstep)"
 }
 
 & "$Root\validate.ps1"
