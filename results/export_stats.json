@@ -1,0 +1,22 @@
+{
+  "model_meta_h_bytes": 647,
+  "vocab_h_bytes": 3692,
+  "baseline": {
+    "arrays_bytes": 883968,
+    "header_bytes": 2910447
+  },
+  "ternary": {
+    "proj_packed_bytes": 196608,
+    "other_bytes": 97536,
+    "total_array_bytes": 294144,
+    "header_bytes": 1338131,
+    "histogram": {
+      "neg_one": 221369,
+      "zero": 344539,
+      "pos_one": 220524,
+      "invalid": 0
+    }
+  },
+  "compression_ratio_proj": 4.0,
+  "compression_ratio_total": 3.005
+}

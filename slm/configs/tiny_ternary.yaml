@@ -1,0 +1,54 @@
+# Tiny Ternary Transformer Configuration (Phase 2)
+# Matches SPEC.md constraints: CPU-only, 16GB RAM, Python 3.12, vocab <= 4096
+
+seed: 42
+
+model:
+  n_layers: 4
+  d_model: 128
+  n_heads: 4
+  d_ff: 512
+  vocab_size: 2048
+  block_size: 64
+  dropout: 0.0
+  tie_embeddings: false   # untied -> ~1.32M params (within 1M-4M target)
+
+quantization:
+  # Linear/attention projections (q, k, v, o, fc1, fc2):
+  #   ternary model  -> {-1, 0, +1} (2-bit packed in C header)
+  #   baseline model -> int8 exported in C header
+  # Embeddings, LM head, LayerNorm:
+  #   identical architecture & int8 export precision for apples-to-apples comparison
+  ternary_threshold_factor: 0.7
+  export_other_bits: 8
+
+data:
+  dataset_name: "roneneldan/TinyStories"
+  max_stories: 1500
+  synthetic_stories: 2000
+  train_split: 0.90
+  val_eval_tokens: 512
+  tokenizer_path: "slm/artifacts/tokenizer.json"
+  val_tokens_path: "slm/artifacts/val_tokens.npy"
+
+training:
+  device: "cpu"
+  batch_size: 32
+  max_iters: 600          # CPU-friendly budget; early stop if max_wall_minutes hit
+  eval_interval: 100
+  eval_batches: 10
+  learning_rate: 0.0025
+  weight_decay: 0.01
+  grad_clip: 1.0
+  max_wall_minutes: 12
+
+outputs:
+  checkpoint_dir: "slm/artifacts"
+  baseline_ckpt: "slm/artifacts/baseline_model.pt"
+  ternary_ckpt: "slm/artifacts/ternary_model.pt"
+  model_meta_json: "results/model_meta.json"
+  log_file: "logs/training.log"
+  weights_baseline_h: "runtime/weights_baseline.h"
+  weights_ternary_h: "runtime/weights_ternary.h"
+  vocab_h: "runtime/vocab.h"
+  model_meta_h: "runtime/model_meta.h"

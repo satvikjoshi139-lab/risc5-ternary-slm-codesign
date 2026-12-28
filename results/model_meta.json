@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "dataset_source": "synthetic_tinystories(n=2000)",
+  "fallback_used": true,
+  "fallback_reason": "TinyStories download unavailable (ModuleNotFoundError: No module named 'datasets'); using deterministic synthetic corpus.",
+  "vocab_size": 340,
+  "block_size": 64,
+  "n_layers": 4,
+  "d_model": 128,
+  "n_heads": 4,
+  "d_ff": 512,
+  "param_count": 883968,
+  "proj_params": 786432,
+  "other_params": 97536,
+  "model_bytes_baseline": 883968,
+  "model_bytes_ternary": 294144,
+  "proj_bytes_baseline": 786432,
+  "proj_bytes_ternary": 196608,
+  "baseline": {
+    "train_loss": 0.338318,
+    "val_loss": 0.341919,
+    "perplexity": 1.4076,
+    "iters": 600,
+    "train_time_sec": 134.56
+  },
+  "ternary": {
+    "train_loss": 1.642027,
+    "val_loss": 1.659385,
+    "perplexity": 5.2561,
+    "iters": 600,
+    "train_time_sec": 297.16,
+    "weight_histogram": {
+      "neg_one": 221369,
+      "zero": 344539,
+      "pos_one": 220524,
+      "invalid": 0
+    }
+  },
+  "train_tokens": 150323,
+  "val_tokens": 16703,
+  "total_training_time_sec": 431.73
+}

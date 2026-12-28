@@ -1,0 +1,16 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Compiled C artifacts
+runtime/build/
+*.exe
+*.o
+
+# Large binary training checkpoints (reproducible via train.ps1)
+slm/artifacts/*.pt
+
+# Avoid nested git repo issues; profiling.patch is tracked at emulator/profiling.patch
+emulator/oberon-risc-emu/

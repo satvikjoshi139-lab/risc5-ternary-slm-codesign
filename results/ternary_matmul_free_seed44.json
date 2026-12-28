@@ -1,0 +1,21 @@
+{
+  "engine": "ternary_matmul_free",
+  "seed": 44,
+  "tokens_generated": 50,
+  "cycles_per_token": 7958739.00,
+  "cyc_total": 397936950,
+  "cyc_alu": 177364400,
+  "cyc_ldst": 63850100,
+  "cyc_mul": 0,
+  "cyc_branch": 156722450,
+  "alu_ops": 177364400,
+  "mul_ops": 0,
+  "ldst_ops": 31925050,
+  "branch_ops": 99750650,
+  "branch_taken": 56971800,
+  "branch_not_taken": 42778850,
+  "inst_count": 309040100,
+  "model_bytes": 294144,
+  "val_loss": 1.6594,
+  "speedup_vs_baseline": 1.0000
+}

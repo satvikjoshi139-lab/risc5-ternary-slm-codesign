@@ -1,0 +1,21 @@
+{
+  "engine": "baseline_mac",
+  "seed": 44,
+  "tokens_generated": 50,
+  "cycles_per_token": 11005440.00,
+  "cyc_total": 550272000,
+  "cyc_alu": 157286400,
+  "cyc_ldst": 157286400,
+  "cyc_mul": 157286400,
+  "cyc_branch": 78412800,
+  "alu_ops": 157286400,
+  "mul_ops": 39321600,
+  "ldst_ops": 78643200,
+  "branch_ops": 39321600,
+  "branch_taken": 39091200,
+  "branch_not_taken": 230400,
+  "inst_count": 314572800,
+  "model_bytes": 883968,
+  "val_loss": 0.3419,
+  "speedup_vs_baseline": 1.0000
+}

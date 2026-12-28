@@ -1,0 +1,16 @@
+{
+  "cyc_total": 104,
+  "cyc_alu": 36,
+  "cyc_mul": 0,
+  "cyc_ldst": 28,
+  "cyc_branch": 40,
+  "cyc_other": 0,
+  "inst_count": 75,
+  "alu_ops": 36,
+  "mul_ops": 0,
+  "ldst_ops": 14,
+  "branch_ops": 25,
+  "branch_taken": 15,
+  "branch_not_taken": 10,
+  "other_ops": 0
+}
