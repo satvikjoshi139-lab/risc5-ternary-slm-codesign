@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "budget": "full",
+  "baseline_steps": 250,
+  "distill_steps": 250,
+  "fallback_used": false,
+  "baseline": {
+    "val_loss": 4.39864,
+    "ppl": 81.3401,
+    "time_sec": 261.03
+  },
+  "ternary": {
+    "val_loss": 4.467541,
+    "ppl": 87.1422,
+    "time_sec": 365.76,
+    "sparsity_pct": 43.0746,
+    "proj_cycles_per_token": 48160724,
+    "proj_speedup": 1.3717,
+    "histogram": {
+      "neg_one": 1346672,
+      "zero": 2032516,
+      "pos_one": 1339404,
+      "invalid": 0
+    }
+  }
+}

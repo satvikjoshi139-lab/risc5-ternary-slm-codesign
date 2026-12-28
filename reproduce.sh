@@ -7,6 +7,7 @@ cd "$ROOT"
 
 SKIP_TRAIN=0
 SKIP_DISTILL=0
+SKIP_V3_TRAIN=0
 SKIP_E2E=0
 SKIP_RISCV=0
 SKIP_FPGA=0
@@ -17,13 +18,14 @@ for arg in "$@"; do
   case "$arg" in
     --skip-train)    SKIP_TRAIN=1 ;;
     --skip-distill)  SKIP_DISTILL=1 ;;
+    --skip-v3-train) SKIP_V3_TRAIN=1 ;;
     --skip-e2e)      SKIP_E2E=1 ;;
     --skip-riscv)    SKIP_RISCV=1 ;;
     --skip-fpga)     SKIP_FPGA=1 ;;
     --skip-asic)     SKIP_ASIC=1 ;;
     --skip-lockstep) SKIP_LOCKSTEP=1 ;;
     -h|--help)
-      echo "Usage: ./reproduce.sh [--skip-train] [--skip-distill] [--skip-e2e] [--skip-riscv] [--skip-fpga] [--skip-asic] [--skip-lockstep]"
+      echo "Usage: ./reproduce.sh [--skip-train] [--skip-distill] [--skip-v3-train] [--skip-e2e] [--skip-riscv] [--skip-fpga] [--skip-asic] [--skip-lockstep]"
       exit 0
       ;;
     *)

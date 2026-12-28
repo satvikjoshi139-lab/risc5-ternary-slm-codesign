@@ -53,6 +53,18 @@ for name, fname in (("baseline_mac", "e2e_baseline_mac.json"), ("ternary_matmul_
         else:
             check(int(ej["proj_mul_ops"]) > 0, f"E2E {name}: proj_mul_ops > 0")
 
+v3_sum = root / "results" / "v3_scaled_summary.json"
+if v3_sum.exists():
+    v3 = json.loads(v3_sum.read_text(encoding="utf-8"))
+    check(len(v3.get("seeds", [])) == 5, f"v3 Phase 6C: 5 training seeds present (got {len(v3.get('seeds', []))})")
+    inv = int(v3["export"]["histogram"]["invalid"])
+    check(inv == 0, f"v3 Phase 6C: ternary invalid weight count == 0 (got {inv})")
+    s5 = v3["stats_5seed"]
+    check(all(math.isfinite(float(s5[k])) for k in ("baseline_ppl_mean", "ternary_ppl_mean", "ternary_proj_cyc_mean")), "v3 Phase 6C: 5-seed stats finite")
+    for tf in ("results/table7_scaled_quality.md", "results/table8_stats_sensitivity.md"):
+        tp = root / tf
+        check(tp.exists() and tp.stat().st_size > 0, f"Exists & non-empty: {tf}")
+
 if failures == 0:
     print("VALIDATION RESULT: PASS")
     sys.exit(0)

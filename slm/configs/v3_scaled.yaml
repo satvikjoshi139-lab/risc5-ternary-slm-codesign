@@ -1,0 +1,55 @@
+# Phase 6C: Scaled 5.84M-param TinyStories SLM (v3)
+# Target: 5M-15M params, CPU-only, 16GB RAM, Windows PowerShell 5.1
+
+seed: 42
+seeds: [42, 43, 44, 45, 46]
+torch_threads: 2   # Benchmarked fastest for d_model=256 (2.97s vs 7.31s at nt=4)
+
+model:
+  n_layers: 6
+  d_model: 256
+  n_heads: 8
+  d_ff: 1024
+  vocab_size: 2048
+  block_size: 256
+  dropout: 0.0
+  tie_embeddings: false
+
+quantization:
+  ternary_threshold_factor: 0.7
+  sparsity_sweep_factors: [0.45, 0.65, 0.85, 1.10]   # maps roughly to ~30/40/50/60% sparsity
+  prompt_len_sweep: [16, 64, 128]
+
+data:
+  raw_path: "data/raw/TinyStories-valid.txt"
+  max_stories: 6000
+  train_split: 0.90
+  tokenizer_path: "slm/artifacts_v3/tokenizer_v3.json"
+  val_tokens_path: "slm/artifacts_v3/val_tokens_v3.npy"
+
+training:
+  batch_size: 8
+  grad_accum: 2
+  seq_len: 128            # CPU training window inside 256-token positional table
+  # Budgeted honestly for 16GB CPU laptop (nt=2):
+  baseline_steps_full: 250
+  distill_steps_full: 250
+  baseline_steps_fast: 150
+  distill_steps_fast: 150
+  full_seeds: [42, 43, 44]
+  fast_seeds: [45, 46]
+  base_lr: 0.0025
+  distill_lr: 0.004
+  alpha: 0.5
+  temperature: 2.0
+  eval_batches: 6
+
+outputs:
+  artifacts_dir: "slm/artifacts_v3"
+  weights_baseline_h: "runtime/weights_v3_baseline.h"
+  weights_ternary_h: "runtime/weights_v3_ternary.h"
+  vocab_h: "runtime/vocab_v3.h"
+  model_meta_h: "runtime/model_meta_v3.h"
+  table7_md: "results/table7_scaled_quality.md"
+  table8_md: "results/table8_stats_sensitivity.md"
+  summary_json: "results/v3_scaled_summary.json"

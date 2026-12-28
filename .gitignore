@@ -9,8 +9,9 @@ runtime/build/
 *.exe
 *.o
 
-# Large binary training checkpoints (reproducible via train.ps1)
+# Large binary training checkpoints (reproducible via train.ps1 / train_v3_scaled.py)
 slm/artifacts/*.pt
+slm/artifacts_v3/*.pt
 
 # Avoid nested git repo issues; profiling.patch is tracked at emulator/profiling.patch
 emulator/oberon-risc-emu/

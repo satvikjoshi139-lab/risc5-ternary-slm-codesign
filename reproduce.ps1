@@ -2,6 +2,7 @@
 param(
     [switch]$SkipTrain,
     [switch]$SkipDistill,
+    [switch]$SkipV3Train,
     [switch]$SkipE2E,
     [switch]$SkipRiscv,
     [switch]$SkipFpga,
@@ -12,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root
 
-Write-Host "=== reproduce.ps1 started (SkipTrain=$SkipTrain SkipDistill=$SkipDistill SkipE2E=$SkipE2E SkipRiscv=$SkipRiscv SkipFpga=$SkipFpga) ==="
+Write-Host "=== reproduce.ps1 started (SkipTrain=$SkipTrain SkipDistill=$SkipDistill SkipV3Train=$SkipV3Train SkipE2E=$SkipE2E SkipRiscv=$SkipRiscv SkipFpga=$SkipFpga SkipLockstep=$SkipLockstep) ==="
 
 if (-not $SkipTrain) {
     & "$Root\train.ps1"

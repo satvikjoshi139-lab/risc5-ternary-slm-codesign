@@ -68,6 +68,19 @@ if ((Test-Path $E2eBase) -and (Test-Path $E2eTern)) {
     }
 }
 
+# 4. v3 Phase 6C assertions (scaled 5-seed quality, sweeps, invalid == 0)
+$V3Sum = "$Root\results\v3_scaled_summary.json"
+if (Test-Path $V3Sum) {
+    $v3 = Get-Content -Raw $V3Sum | ConvertFrom-Json
+    Check ($v3.seeds.Count -eq 5) "v3 Phase 6C: 5 training seeds present (got $($v3.seeds.Count))"
+    Check ([int]$v3.export.histogram.invalid -eq 0) "v3 Phase 6C: ternary invalid weight count == 0 (got $($v3.export.histogram.invalid))"
+    $v3Finite = (-not [double]::IsNaN([double]$v3.stats_5seed.baseline_ppl_mean)) -and (-not [double]::IsNaN([double]$v3.stats_5seed.ternary_ppl_mean)) -and (-not [double]::IsInfinity([double]$v3.stats_5seed.ternary_proj_cyc_mean))
+    Check $v3Finite "v3 Phase 6C: 5-seed PPL and cycle stats finite"
+    foreach ($tf in @("$Root\results\table7_scaled_quality.md", "$Root\results\table8_stats_sensitivity.md")) {
+        Check ((Test-Path $tf) -and ((Get-Item $tf).Length -gt 0)) "Exists & non-empty: $tf"
+    }
+}
+
 if ($Failures -eq 0) {
     Write-Host "VALIDATION RESULT: PASS"
     exit 0
