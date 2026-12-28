@@ -67,6 +67,7 @@ All full tables live in `results/`:
 - **Table 11 (`results/table11_riscv_vs_risc5_soc.md`):** Cross-ISA SoC scaling (`TMAC.x8`: RISC5 `6.1124×` [`3,607 LUT4, 607 FF, 2 DP16KD, 0 DSP`] vs RV32IM `6.4202×` [`3,397 LUT4, 1,082 FF, 2 DP16KD, 0 DSP`]).
 - **Table 12 (`results/table12_pareto_dse.md`, `results/fig_pareto.svg`):** Real Yosys lane sweep (`L=1: 54`, `L=4: 353`, `L=8: 723`, `L=16: 1855` LUT4, all `0 DSP`), Pareto frontier, and literature SOTA table.
 - **Table 13 (`results/table13_asic_energy.md`):** **Analytical 130nm Proxy (NOT ASIC signoff)** (`10,624.2 → 2,830.6 nJ/tok` = **`3.75×`** energy reduction, **`63.2×`** EDP improvement for `tern_2b_L8_tmac` vs `int8_mac_L1`).
+- **Table 14 (`results/table14_gpu_roofline.md`):** **From Minimal-ISA Edge Co-Design to GPU Low-Bit Inference (Phase 7)** — bridges measured local RISC5/RV32IM/ECP5 results with explicitly labeled **analytical public-spec BW ceilings** for NVIDIA T4, A100-80GB, and AMD MI250 (`bs=1` decode is BW-bound at `AI = 0.90–4.30 ops/B`), alongside runnable Triton/CUDA/HIP kernels and `gpu/bench_colab.ipynb`.
 
 ---
 

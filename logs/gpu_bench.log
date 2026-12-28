@@ -1,0 +1,7 @@
+﻿=== Phase 7 GPU Toolchain Detection 2026-12-28 23:58:03 ===
+nvidia-smi : MISSING
+nvcc : MISSING
+rocminfo : MISSING
+rocm-smi : MISSING
+hipcc : MISSING
+python_torch : torch: 2.13.0+cpu cuda: False

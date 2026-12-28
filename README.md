@@ -37,6 +37,12 @@ docker build -t risc5-ternary-slm . && docker run --rm risc5-ternary-slm
 ./reproduce.sh --skip-train --skip-distill --skip-v3-train --skip-fpga --skip-asic
 ```
 
+## From Minimal-ISA Edge Co-Design to GPU Low-Bit Inference (Phase 7)
+
+The same `{-1, 0, +1}` 2-bit packing, branchless predication, and Amdahl/LM-head bottleneck insights transfer directly from RISC5/ECP5 to NVIDIA/AMD GPUs during memory-bandwidth-bound `bs=1` decode (`AI = 0.90–4.30 ops/B`):
+- **Runnable GPU suite:** `gpu/bench_triton.py` (Triton), `gpu/bench_cuda.cu` (CUDA C++ warp shuffle), `gpu/bench_hip.cpp` (AMD HIP), and one-click free Colab T4 notebook [`gpu/bench_colab.ipynb`](gpu/bench_colab.ipynb).
+- **Status on current host:** `BLOCKED` (no local NVIDIA/AMD GPU, `torch 2.13.0+cpu`). Table 14 ([`results/table14_gpu_roofline.md`](results/table14_gpu_roofline.md)) cleanly separates **measured local** RISC5/RV32IM/ECP5 rows from **analytical public-spec bandwidth ceilings** (T4, A100-80GB, MI250).
+
 ## Claim Boundaries
 - **Dataset:** v1/v2 (`0.88M`) use synthetic fallback (`fallback_used: true`); v3 (`5.84M`) uses real `TinyStories-valid.txt` (`fallback_used: false`).
 - **FPGA vs. ASIC:** Table 2, 11, 12 area/DSP counts are **real Yosys `synth_ecp5` measurements**; Table 13 ASIC values are **explicitly labeled analytical 130nm proxies** (OpenROAD/Sky130 `BLOCKED` in WSL2).

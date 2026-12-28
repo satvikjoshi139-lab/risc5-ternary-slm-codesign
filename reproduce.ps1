@@ -9,7 +9,8 @@ param(
     [switch]$SkipLockstep,
     [switch]$SkipSoc,
     [switch]$SkipDse,
-    [switch]$SkipAsic
+    [switch]$SkipAsic,
+    [switch]$SkipGpu
 )
 $ErrorActionPreference = "Stop"
 

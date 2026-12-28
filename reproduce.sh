@@ -13,6 +13,7 @@ SKIP_RISCV=0
 SKIP_FPGA=0
 SKIP_ASIC=0
 SKIP_LOCKSTEP=0
+SKIP_GPU=0
 
 for arg in "$@"; do
   case "$arg" in
@@ -24,6 +25,7 @@ for arg in "$@"; do
     --skip-fpga)     SKIP_FPGA=1 ;;
     --skip-asic)     SKIP_ASIC=1 ;;
     --skip-lockstep) SKIP_LOCKSTEP=1 ;;
+    --skip-gpu)      SKIP_GPU=1 ;;
     -h|--help)
       echo "Usage: ./reproduce.sh [--skip-train] [--skip-distill] [--skip-v3-train] [--skip-e2e] [--skip-riscv] [--skip-fpga] [--skip-asic] [--skip-lockstep]"
       exit 0
