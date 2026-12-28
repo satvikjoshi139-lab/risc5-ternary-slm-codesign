@@ -1,0 +1,69 @@
+{
+  "seed": 42,
+  "variants": [
+    {
+      "variant": "baseline_int8_mac",
+      "seed": 42,
+      "tokens_generated": 50,
+      "cycles_per_token": 11005440.00,
+      "cyc_alu_per_token": 3145728.00,
+      "cyc_ldst_per_token": 3145728.00,
+      "cyc_mul_per_token": 3145728.00,
+      "cyc_branch_per_token": 1568256.00,
+      "alu_ops_per_token": 3145728.00,
+      "ldst_ops_per_token": 1572864.00,
+      "mul_ops_per_token": 786432.00,
+      "branch_ops_per_token": 786432.00,
+      "mul_ops_total": 39321600,
+      "model_bytes": 883968
+    },
+    {
+      "variant": "ternary_unpacked_branchless",
+      "seed": 42,
+      "tokens_generated": 50,
+      "cycles_per_token": 13364736.00,
+      "cyc_alu_per_token": 8650752.00,
+      "cyc_ldst_per_token": 3145728.00,
+      "cyc_mul_per_token": 0.00,
+      "cyc_branch_per_token": 1568256.00,
+      "alu_ops_per_token": 8650752.00,
+      "ldst_ops_per_token": 1572864.00,
+      "mul_ops_per_token": 0.00,
+      "branch_ops_per_token": 786432.00,
+      "mul_ops_total": 0,
+      "model_bytes": 883968
+    },
+    {
+      "variant": "ternary_packed_branchless",
+      "seed": 42,
+      "tokens_generated": 50,
+      "cycles_per_token": 12774912.00,
+      "cyc_alu_per_token": 10420224.00,
+      "cyc_ldst_per_token": 1966080.00,
+      "cyc_mul_per_token": 0.00,
+      "cyc_branch_per_token": 388608.00,
+      "alu_ops_per_token": 10420224.00,
+      "ldst_ops_per_token": 983040.00,
+      "mul_ops_per_token": 0.00,
+      "branch_ops_per_token": 196608.00,
+      "mul_ops_total": 0,
+      "model_bytes": 294144
+    },
+    {
+      "variant": "ternary_packed_zeroskip",
+      "seed": 42,
+      "tokens_generated": 50,
+      "cycles_per_token": 7958739.00,
+      "cyc_alu_per_token": 3547288.00,
+      "cyc_ldst_per_token": 1277002.00,
+      "cyc_mul_per_token": 0.00,
+      "cyc_branch_per_token": 3134449.00,
+      "alu_ops_per_token": 3547288.00,
+      "ldst_ops_per_token": 638501.00,
+      "mul_ops_per_token": 0.00,
+      "branch_ops_per_token": 1995013.00,
+      "mul_ops_total": 0,
+      "model_bytes": 294144
+    }
+  ]
+}

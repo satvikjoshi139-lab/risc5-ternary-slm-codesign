@@ -1,0 +1,20 @@
+[2026-12-28 21:53:04] === bench/run_ablation.ps1 started ===
+[2026-12-28 21:53:04] Compiling ablation kernels...
+[2026-12-28 21:53:07] Running ablation seed=42 -> D:\risc5-ternary-slm\results\ablation_seed42.json
+[2026-12-28 21:53:14] [ablation seed=42] base=11005440.00 | unpk=13364736.00 | pkbl=271872.00 | zero=7958739.00 (cyc/tok)
+[2026-12-28 21:53:14] Running ablation seed=43 -> D:\risc5-ternary-slm\results\ablation_seed43.json
+[2026-12-28 21:53:20] [ablation seed=43] base=11005440.00 | unpk=13364736.00 | pkbl=323980.80 | zero=7958739.00 (cyc/tok)
+[2026-12-28 21:53:20] Running ablation seed=44 -> D:\risc5-ternary-slm\results\ablation_seed44.json
+[2026-12-28 21:53:27] [ablation seed=44] base=11005440.00 | unpk=13364736.00 | pkbl=271872.00 | zero=7958739.00 (cyc/tok)
+[2026-12-28 21:53:27] Collecting results/summary_ablation.csv and results/table3_ablation.md
+[2026-12-28 21:53:27] === bench/run_ablation.ps1 completed successfully ===
+[2026-12-28 21:56:02] === bench/run_ablation.ps1 started ===
+[2026-12-28 21:56:02] Compiling ablation kernels...
+[2026-12-28 21:56:05] Running ablation seed=42 -> D:\risc5-ternary-slm\results\ablation_seed42.json
+[2026-12-28 21:56:14] [ablation seed=42] base=11005440.00 | unpk=13364736.00 | pkbl=12774912.00 | zero=7958739.00 (cyc/tok)
+[2026-12-28 21:56:14] Running ablation seed=43 -> D:\risc5-ternary-slm\results\ablation_seed43.json
+[2026-12-28 21:56:23] [ablation seed=43] base=11005440.00 | unpk=13364736.00 | pkbl=12774912.00 | zero=7958739.00 (cyc/tok)
+[2026-12-28 21:56:23] Running ablation seed=44 -> D:\risc5-ternary-slm\results\ablation_seed44.json
+[2026-12-28 21:56:32] [ablation seed=44] base=11005440.00 | unpk=13364736.00 | pkbl=12774912.00 | zero=7958739.00 (cyc/tok)
+[2026-12-28 21:56:32] Collecting results/summary_ablation.csv and results/table3_ablation.md
+[2026-12-28 21:56:32] === bench/run_ablation.ps1 completed successfully ===

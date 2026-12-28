@@ -1,0 +1,16 @@
+{
+  "arch": "RV32IM",
+  "engine": "ternary_matmul_free",
+  "seed": 42,
+  "tokens_generated": 50,
+  "proj_cycles_per_token_mul4": 7784443.00,
+  "e2e_cycles_per_token_mul4": 8446200.00,
+  "proj_cycles_per_token_mul3": 7784443.00,
+  "e2e_cycles_per_token_mul3": 8402680.00,
+  "proj_alu_ops_per_token": 3360824.00,
+  "proj_ldst_ops_per_token": 640543.00,
+  "proj_mul_ops_per_token": 0.00,
+  "proj_branch_ops_per_token": 2000673.00,
+  "proj_mul_ops_total": 0,
+  "head_mul_ops_total": 2176000
+}

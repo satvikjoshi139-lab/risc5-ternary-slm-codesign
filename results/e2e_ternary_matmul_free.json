@@ -1,0 +1,21 @@
+{
+  "engine": "ternary_matmul_free",
+  "seed": 42,
+  "tokens_generated": 50,
+  "weights_header": "weights_ternary_distilled.h",
+  "e2e_cycles_per_token": 8643469.58,
+  "embed_cycles": 1663.00,
+  "norm_cycles": 10232.00,
+  "proj_cycles": 7981051.00,
+  "attn_cycles": 6128.00,
+  "act_cycles": 31710.96,
+  "head_argmax_cycles": 612684.62,
+  "proj_mul_ops": 0,
+  "head_mul_ops": 2176000,
+  "alu_ops": 187571618,
+  "mul_ops": 2176000,
+  "ldst_ops": 36823898,
+  "branch_ops": 102650769,
+  "model_bytes": 294144,
+  "val_loss": 0.5643
+}

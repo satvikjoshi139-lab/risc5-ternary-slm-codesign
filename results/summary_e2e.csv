@@ -1,0 +1,3 @@
+engine,seed,tokens_generated,weights_header,e2e_cycles_per_token,proj_cycles,embed_cycles,norm_cycles,attn_cycles,act_cycles,head_argmax_cycles,proj_mul_ops,head_mul_ops,total_mul_ops_50tok,alu_ops_50tok,ldst_ops_50tok,branch_ops_50tok,model_bytes,val_loss,proj_speedup,e2e_speedup
+baseline_mac,42,50,weights_baseline.h,11667899.72,11005440.0,1663.0,10232.0,6128.0,31752.56,612684.16,39321600,2176000,41497600,166987532,83442028,41938742,883968,0.3397,1.0,1.0
+ternary_matmul_free,42,50,weights_ternary_distilled.h,8643469.58,7981051.0,1663.0,10232.0,6128.0,31710.96,612684.62,0,2176000,2176000,187571618,36823898,102650769,294144,0.5643,1.3789,1.3499

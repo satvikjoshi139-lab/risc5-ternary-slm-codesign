@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "steps": 900,
+  "alpha": 0.5,
+  "temperature": 2.0,
+  "base_lr": 0.005,
+  "fallback_used": true,
+  "dataset_source": "synthetic_tinystories(n=2000)",
+  "teacher": {
+    "train_loss": 0.342003,
+    "val_loss": 0.339725,
+    "perplexity": 1.4046,
+    "train_time_sec": 0.0
+  },
+  "ternary_distilled": {
+    "train_loss": 0.554713,
+    "val_loss": 0.564253,
+    "perplexity": 1.7581,
+    "train_time_sec": 467.88,
+    "weight_histogram": {
+      "neg_one": 221957,
+      "zero": 342497,
+      "pos_one": 221978,
+      "invalid": 0
+    }
+  }
+}

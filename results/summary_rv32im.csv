@@ -1,0 +1,3 @@
+arch,engine,seed,tokens_generated,proj_cycles_per_token_mul4,e2e_cycles_per_token_mul4,proj_cycles_per_token_mul3,e2e_cycles_per_token_mul3,proj_alu_ops_per_token,proj_ldst_ops_per_token,proj_mul_ops_per_token,proj_branch_ops_per_token,proj_speedup_mul4,e2e_speedup_mul4,proj_speedup_mul3,e2e_speedup_mul3
+RV32IM,baseline_mac,42,50,11005440.0,11667197.0,10219008.0,10837245.0,3145728.0,1572864.0,786432.0,786432.0,1.0,1.0,1.0,1.0
+RV32IM,ternary_matmul_free,42,50,7784443.0,8446200.0,7784443.0,8402680.0,3360824.0,640543.0,0.0,2000673.0,1.4138,1.3814,1.3127,1.2897

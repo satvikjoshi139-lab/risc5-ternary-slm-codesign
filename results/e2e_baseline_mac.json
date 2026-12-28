@@ -1,0 +1,21 @@
+{
+  "engine": "baseline_mac",
+  "seed": 42,
+  "tokens_generated": 50,
+  "weights_header": "weights_baseline.h",
+  "e2e_cycles_per_token": 11667899.72,
+  "embed_cycles": 1663.00,
+  "norm_cycles": 10232.00,
+  "proj_cycles": 11005440.00,
+  "attn_cycles": 6128.00,
+  "act_cycles": 31752.56,
+  "head_argmax_cycles": 612684.16,
+  "proj_mul_ops": 39321600,
+  "head_mul_ops": 2176000,
+  "alu_ops": 166987532,
+  "mul_ops": 41497600,
+  "ldst_ops": 83442028,
+  "branch_ops": 41938742,
+  "model_bytes": 883968,
+  "val_loss": 0.3397
+}

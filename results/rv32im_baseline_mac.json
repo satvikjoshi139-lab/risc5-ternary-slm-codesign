@@ -1,0 +1,16 @@
+{
+  "arch": "RV32IM",
+  "engine": "baseline_mac",
+  "seed": 42,
+  "tokens_generated": 50,
+  "proj_cycles_per_token_mul4": 11005440.00,
+  "e2e_cycles_per_token_mul4": 11667197.00,
+  "proj_cycles_per_token_mul3": 10219008.00,
+  "e2e_cycles_per_token_mul3": 10837245.00,
+  "proj_alu_ops_per_token": 3145728.00,
+  "proj_ldst_ops_per_token": 1572864.00,
+  "proj_mul_ops_per_token": 786432.00,
+  "proj_branch_ops_per_token": 786432.00,
+  "proj_mul_ops_total": 39321600,
+  "head_mul_ops_total": 2176000
+}
