@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "phase": "6A",
+  "git_commit": "2812941c8463971b7a77525438d852bae265904a",
+  "emulator_baseline": {
+    "repo": "https://github.com/pdewacht/oberon-risc-emu",
+    "pinned_commit": "26c8ac5737c71811803c87ad51f1f0d6e62e71fe",
+    "patch": "emulator/profiling.patch"
+  },
+  "seeds": {
+    "primary": 42,
+    "evaluation": [42, 43, 44],
+    "training_distill": [42, 43, 44]
+  },
+  "host_environment": {
+    "os": "Windows",
+    "shell": "Windows PowerShell 5.1",
+    "cpu_only": true,
+    "ram_gb": 16,
+    "git_version": "git version 2.52.0.windows.1",
+    "gcc_version": "gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+    "python_version": "Python 3.12.3",
+    "yosys_version": "Yosys 0.72+141 (git sha1 af1f8ac0d)",
+    "nextpnr_ecp5_version": "nextpnr-0.11.1-247-g1d2a4934",
+    "oss_cad_suite_release": "2026-12-28"
+  },
+  "container_and_wsl_status": {
+    "wsl2_installed": true,
+    "wsl2_distros": ["Ubuntu (Stopped, v2)", "UbuntuD (Stopped, v2)", "docker-desktop (Stopped, v2)"],
+    "docker_client_installed": true,
+    "docker_client_version": "29.10.1",
+    "docker_daemon_running": false,
+    "docker_build_status": "BLOCKED (Docker Desktop daemon not running: npipe dockerDesktopLinuxEngine not found)"
+  },
+  "reproduction_files": [
+    "Dockerfile",
+    "reproduce.ps1",
+    "reproduce.sh",
+    "validate.ps1",
+    "validate.sh",
+    ".github/workflows/ci.yml"
+  ]
+}

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Windows validation assertions
+        shell: pwsh
+        run: ./validate.ps1
+
+  validate-ubuntu-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc make python3 git
+      - name: Run fast Linux smoke reproduction & validation
+        run: |
+          chmod +x reproduce.sh validate.sh
+          ./reproduce.sh --skip-train --skip-distill --skip-fpga --skip-asic --skip-lockstep
+      - name: Verify summary CSVs exist and are non-empty
+        run: |
+          test -s results/summary.csv
+          test -s results/summary_e2e.csv
+          test -s results/summary_rv32im.csv
