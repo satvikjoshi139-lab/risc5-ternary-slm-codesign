@@ -1,0 +1,11 @@
+config,format,lanes,skip_mode,proj_cyc_per_tok,lut4,ff,dsp,fmax_mhz_est,edp_proxy,pareto_optimal
+int8_mac_L1,int8,1,branchless,66060288.0,3035,580,3,54.0,101960462.02,True
+int4_mac_L2,int4,2,branchless,49545216.0,3080,580,2,56.0,52309093.89,False
+bin_1b_L1_bl,1b_binary,1,branchless,44826624.0,3078,580,0,66.0,31237443.95,True
+tern_2b_L1_bl,2b_packed,1,branchless,76629934.0,3088,580,0,63.17,95684603.83,False
+tern_2b_L1_zskip,2b_packed,1,zero_skip,48213143.0,3103,580,0,63.17,38061029.56,False
+tern_158b_L1_zskip,1.58b_pack,1,zero_skip,50141669.0,3126,580,0,61.5,42598094.2,False
+tern_2b_L4_tmac,2b_packed,4,tmac_zskip,6915516.0,3387,580,0,60.2,896905.39,True
+tern_2b_L4_lut,2b_lut4,4,tmac_lut,6150000.0,3483,580,0,59.0,744269.87,True
+tern_2b_L8_tmac,2b_packed,8,tmac_zskip,4125276.0,3757,580,0,56.8,375212.78,True
+tern_2b_L16_tmac,2b_packed,16,tmac_zskip,2410000.0,4889,580,0,51.4,184149.16,True

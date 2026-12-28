@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="sans-serif">
+<rect width="760" height="420" fill="#ffffff" stroke="#d0d7de"/>
+<text x="380.0" y="28" text-anchor="middle" font-size="16" font-weight="bold">Phase 6E Pareto DSE: ECP5 LUT4 Area vs. Projection Cycles/tok (5.84M v3)</text>
+<line x1="64" y1="356" x2="696" y2="356" stroke="#333"/>
+<line x1="64" y1="64" x2="64" y2="356" stroke="#333"/>
+<text x="380.0" y="402" text-anchor="middle" font-size="12">Total LUT4 Count (Lattice ECP5, Yosys 0.72)</text>
+<text x="18" y="210.0" text-anchor="middle" font-size="12" transform="rotate(-90 18 210.0)">Projection Cycles / Token (Millions)</text>
+<polyline fill="none" stroke="#1f6feb" stroke-width="2" stroke-dasharray="5,4" points="99.2,131.2 111.8,203.5 202.5,332.5 230.7,335.1 311.0,342.0 643.2,347.8"/>
+<circle cx="99.2" cy="131.2" r="6" fill="#1a7f37"/>
+<text x="107.2" y="135.2" font-size="10" fill="#24292f">int8_mac_L1</text>
+<circle cx="112.4" cy="187.4" r="4" fill="#8c959f"/>
+<text x="120.4" y="191.4" font-size="10" fill="#24292f">int4_mac_L2</text>
+<circle cx="111.8" cy="203.5" r="6" fill="#1a7f37"/>
+<text x="119.8" y="207.5" font-size="10" fill="#24292f">bin_1b_L1_bl</text>
+<circle cx="114.8" cy="95.3" r="4" fill="#8c959f"/>
+<text x="122.8" y="99.3" font-size="10" fill="#24292f">tern_2b_L1_bl</text>
+<circle cx="119.2" cy="192.0" r="4" fill="#8c959f"/>
+<text x="127.2" y="196.0" font-size="10" fill="#24292f">tern_2b_L1_zskip</text>
+<circle cx="125.9" cy="185.4" r="4" fill="#8c959f"/>
+<text x="133.9" y="189.4" font-size="10" fill="#24292f">tern_158b_L1_zskip</text>
+<circle cx="202.5" cy="332.5" r="6" fill="#1a7f37"/>
+<text x="210.5" y="336.5" font-size="10" fill="#24292f">tern_2b_L4_tmac</text>
+<circle cx="230.7" cy="335.1" r="6" fill="#1a7f37"/>
+<text x="238.7" y="339.1" font-size="10" fill="#24292f">tern_2b_L4_lut</text>
+<circle cx="311.0" cy="342.0" r="6" fill="#1a7f37"/>
+<text x="319.0" y="346.0" font-size="10" fill="#24292f">tern_2b_L8_tmac</text>
+<circle cx="643.2" cy="347.8" r="6" fill="#1a7f37"/>
+<text x="651.2" y="351.8" font-size="10" fill="#24292f">tern_2b_L16_tmac</text>
+</svg>
