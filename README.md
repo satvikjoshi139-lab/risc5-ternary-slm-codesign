@@ -37,11 +37,14 @@ docker build -t risc5-ternary-slm . && docker run --rm risc5-ternary-slm
 ./reproduce.sh --skip-train --skip-distill --skip-v3-train --skip-fpga --skip-asic
 ```
 
-## From Minimal-ISA Edge Co-Design to GPU Low-Bit Inference (Phase 7)
+## From Minimal-ISA Edge Co-Design to GPU Low-Bit Inference (Phase 7 / 7b)
 
-The same `{-1, 0, +1}` 2-bit packing, branchless predication, and Amdahl/LM-head bottleneck insights transfer directly from RISC5/ECP5 to NVIDIA/AMD GPUs during memory-bandwidth-bound `bs=1` decode (`AI = 0.90–4.30 ops/B`):
-- **Runnable GPU suite:** `gpu/bench_triton.py` (Triton), `gpu/bench_cuda.cu` (CUDA C++ warp shuffle), `gpu/bench_hip.cpp` (AMD HIP), and one-click free Colab T4 notebook [`gpu/bench_colab.ipynb`](gpu/bench_colab.ipynb).
-- **Status on current host:** `BLOCKED` (no local NVIDIA/AMD GPU, `torch 2.13.0+cpu`). Table 14 ([`results/table14_gpu_roofline.md`](results/table14_gpu_roofline.md)) cleanly separates **measured local** RISC5/RV32IM/ECP5 rows from **analytical public-spec bandwidth ceilings** (T4, A100-80GB, MI250).
+The same `{-1, 0, +1}` 2-bit packing, branchless predication, and Amdahl/LM-head bottleneck insights transfer directly from RISC5/ECP5 to NVIDIA/AMD GPUs during `bs=1` decode:
+- **Measured Colab NVIDIA Tesla T4 (`1024×256` `bs=1` MatVec, `SHA-256: cda7f843...`):**
+  - **CUDA warp-shuffle 2-bit ternary:** **`0.0068 ms`** (**`2.56×`** faster than PyTorch FP16 `0.0174 ms`, **`3.90×`** faster than Triton 2-bit `0.0265 ms`), **`77.1 GOPS`**, **`10.32 GB/s`**, **`7.51×` less traffic** (`526,848 → 70,144 B`, `AI: 0.995 → 7.475 ops/B`).
+  - **PTX instruction mix:** `14 add`, `4 sub`, **`8 selp`** (predication), `10 ld`, `3 mul` (addressing only), **`0 fma`**.
+- **Positioning ([`results/table14_gpu_roofline.md`](results/table14_gpu_roofline.md)):** T4 dominates absolute decode throughput (`77.1 GOPS`), while RISC5/RV32IM SoC `TMAC.x8` dominates ultra-low-power, zero-DSP edge deployment (`0.35–0.38 W`, `0 DSP`). A100-80GB and MI250 rows remain explicitly labeled `ANALYTICAL (not measured)`.
+- **Runnable GPU suite:** `gpu/bench_triton.py`, `gpu/bench_cuda.cu`, `gpu/bench_hip.cpp`, [`gpu/bench_colab.ipynb`](gpu/bench_colab.ipynb).
 
 ## Claim Boundaries
 - **Dataset:** v1/v2 (`0.88M`) use synthetic fallback (`fallback_used: true`); v3 (`5.84M`) uses real `TinyStories-valid.txt` (`fallback_used: false`).

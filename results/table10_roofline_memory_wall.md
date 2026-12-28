@@ -13,3 +13,5 @@ Assumes nominal ECP5 32-bit bus bandwidth ridge point of `~1.0 ops/byte` (scalar
 **Key Insight:** Packing weights from `int8` → 2-bit cuts weight traffic by **3.08×** (`5.24 MB → 1.70 MB`/tok including `int8` LM head),
 raising arithmetic intensity from **`1.79 ops/B` → `4.30 ops/B`**. Once custom `TMAC.x4/x8` slashes compute cycles by **9.6×–16.0×**,
 the **int8 LM head (`7.36M` cyc/tok) and KV-cache reads (`792,576 B`/tok)** become the new system bottleneck.
+
+**Cross-Paradigm Update (Phase 7b Measured Tesla T4):** On a real NVIDIA Tesla T4 (`1024×256` `bs=1` MatVec), 2-bit packing cuts traffic **`7.51×`** (`526,848 → 70,144 B`, `AI: 0.995 → 7.475 ops/B`), and our CUDA warp-shuffle ternary kernel achieves **`0.0068 ms`** (`77.1 GOPS`, `2.56×` faster than PyTorch FP16 `torch.mv` with `0 fma` PTX ops). T4 dominates raw decode throughput, while RISC5/RV32IM SoC `TMAC.x8` dominates ultra-low-power (`0.35–0.38 W`), zero-DSP edge deployment.

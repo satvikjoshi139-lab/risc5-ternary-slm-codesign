@@ -1,0 +1,10 @@
+Phase 7b Colab T4 Ingestion Log
+================================
+Source: C:\Users\KIIT0001\Downloads\bench_colab.ipynb (cell 4 stdout)
+Output: D:\risc5-ternary-slm\results\gpu_results_colab_t4.json
+Device: Tesla T4
+Run timestamp (Colab nvidia-smi): Mon Dec 28 18:44:58 2026 (Driver 580.82.07, CUDA 13.0)
+SHA-256: cda7f843cceb2f4d17c28bbfca8e9613f1544eb654f2072db3b5ce9cd37744e1
+Triton error: None
+CUDA PTX counts: {'add': 14, 'ld': 10, 'mul': 3, 'selp': 8, 'sub': 4}
+Status: PASS (real measured Tesla T4 data, all fields finite)

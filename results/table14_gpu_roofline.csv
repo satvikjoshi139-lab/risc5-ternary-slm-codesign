@@ -1,9 +1,11 @@
-platform,source,bytes_per_tok,ops_per_tok,ai_ops_per_byte,cycles_per_tok,freq_mhz,eff_gops,peak_bw_gbs,tdp_w_est,regime
-RISC5 Scalar (int8 MAC),measured_local (oberon-risc-emu),6066176,10878976,1.79,75107584,54.0,0.007822,0.216,0.25,Compute-bound
-RISC5 Scalar (ternary 2b zskip),measured_local (oberon-risc-emu),2527232,10878976,4.3,57260439,63.17,0.012002,0.253,0.22,Compute-bound
-"RISC5 SoC TMAC.x8 (ECP5, 0 DSP)",measured_local (Yosys + SoC sim),2527232,10878976,4.3,12287836,56.8,0.050288,0.227,0.35,Memory/LM-head bound
-"RV32IM SoC TMAC.x8 (ECP5, 0 DSP)",measured_local (Yosys + SoC sim),2527232,10878976,4.3,11698710,56.8,0.05282,0.227,0.38,Memory/LM-head bound
-NVIDIA T4 (FP16 Tensor peak)*,analytical_peak_estimate (not measured),12132352,10878976,0.9,60283,1590.0,286.94,320.0,70.0,BW-bound (bs=1 decode)
-NVIDIA T4 (2b ternary BW ceiling)*,analytical_peak_estimate (not measured),2527232,10878976,4.3,12557,1590.0,1377.5,320.0,70.0,BW-bound (bs=1 decode)
-NVIDIA A100-80GB (2b ternary BW ceiling)*,analytical_peak_estimate (not measured),2527232,10878976,4.3,1748,1410.0,8777.28,2039.0,400.0,BW-bound (bs=1 decode)
-AMD MI250 (2b ternary BW ceiling)*,analytical_peak_estimate (not measured),2527232,10878976,4.3,1311,1700.0,14105.64,3276.8,560.0,BW-bound (bs=1 decode)
+platform,source,workload,bytes,ai_ops_per_byte,latency_ms,eff_gops,bw_gbs,pct_peak_bw,regime
+RISC5 Scalar (int8 MAC),measured_local (oberon-risc-emu),v3 5.84M E2E decode,6066176,1.79,1390.88,0.0078,0.216,N/A,Compute-bound
+RISC5 Scalar (ternary 2b zskip),measured_local (oberon-risc-emu),v3 5.84M E2E decode,2527232,4.3,906.45,0.012,0.253,N/A,Compute-bound
+"RISC5 SoC TMAC.x8 (ECP5, 0 DSP)",measured_local (Yosys + SoC sim),v3 5.84M E2E decode,2527232,4.3,216.34,0.0503,0.227,N/A,Memory/LM-head bound
+"RV32IM SoC TMAC.x8 (ECP5, 0 DSP)",measured_local (Yosys + SoC sim),v3 5.84M E2E decode,2527232,4.3,205.96,0.0528,0.227,N/A,Memory/LM-head bound
+Tesla T4 — PyTorch FP16 mv,MEASURED (Colab Tesla T4),1024x256 bs=1 MatVec,526848,0.9951,0.0174,30.1,30.25,9.45%,Latency/launch-bound
+Tesla T4 — INT8 deq mv,MEASURED (Colab Tesla T4),1024x256 bs=1 MatVec,264704,1.9807,0.0286,18.33,9.25,2.89%,Latency/dequant-bound
+Tesla T4 — Triton 2b ternary mv,MEASURED (Colab Tesla T4),1024x256 bs=1 MatVec,70144,7.4745,0.0265,19.82,2.65,0.83%,Compute/unpack-bound (small M)
+Tesla T4 — CUDA warp-shuffle 2b,MEASURED (Colab Tesla T4),1024x256 bs=1 MatVec,70144,7.4745,0.0068,77.1,10.32,3.23%,Latency/launch-bound (2.56x vs FP16)
+NVIDIA A100-80GB (2b BW ceiling)*,ANALYTICAL (not measured),v3 5.84M BW ceiling,2527232,4.3,0.0012,8777.28,2039.0,100% (ceiling),BW ceiling
+AMD MI250 (2b BW ceiling)*,ANALYTICAL (not measured),v3 5.84M BW ceiling,2527232,4.3,0.0008,14105.64,3276.8,100% (ceiling),BW ceiling

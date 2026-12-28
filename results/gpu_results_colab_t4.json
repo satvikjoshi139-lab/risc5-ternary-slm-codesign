@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "source": "measured_gpu_colab_t4",
+  "device": "Tesla T4",
+  "shape": [
+    1024,
+    256
+  ],
+  "ops": 524288,
+  "triton": {
+    "source": "measured_gpu_colab_t4",
+    "device": "Tesla T4",
+    "shape": [
+      1024,
+      256
+    ],
+    "ops": 524288,
+    "fp16_mv": {
+      "ms": 0.0174,
+      "gops": 30.1,
+      "bytes": 526848,
+      "ai_ops_per_byte": 0.9951,
+      "bw_gbs": 30.25
+    },
+    "int8_deq_mv": {
+      "ms": 0.0286,
+      "gops": 18.33,
+      "bytes": 264704,
+      "ai_ops_per_byte": 1.9807,
+      "bw_gbs": 9.25
+    },
+    "ternary_2b_mv": {
+      "ms": 0.0265,
+      "gops": 19.82,
+      "bytes": 70144,
+      "ai_ops_per_byte": 7.4745,
+      "bw_gbs": 2.65
+    },
+    "ternary_ptx_counts": "unavailable: 'JITFunction' object has no attribute 'cache'",
+    "triton_error": null
+  },
+  "cuda_warp_shuffle": {
+    "ms": 0.0068,
+    "bytes": 70144,
+    "ai_ops_per_byte": 7.4745,
+    "gops": 77.1,
+    "bw_gbs": 10.32,
+    "ptx_counts": {
+      "add": 14,
+      "ld": 10,
+      "mul": 3,
+      "selp": 8,
+      "sub": 4
+    }
+  }
+}
