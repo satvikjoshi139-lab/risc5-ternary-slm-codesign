@@ -1,43 +1,43 @@
 # risc5-ternary-slm-codesign
 
-Hardware–software co-design research project evaluating **MatMul-Free Ternary (`{-1, 0, +1}`) Small Language Model (SLM)** inference on **Project Oberon RISC5** (instrumented `pdewacht/oberon-risc-emu` @ `26c8ac5737c71811803c87ad51f1f0d6e62e71fe`), cross-checked against **RISC-V RV32IM** and synthesized for **Lattice ECP5-25K** via **Yosys + `nextpnr-ecp5`**.
+![Validation](https://img.shields.io/badge/validate.ps1-PASS-1a7f37) ![Lockstep](https://img.shields.io/badge/RTL%20Lockstep-0%20mismatches%20%2F%20147%20steps-1a7f37) ![FPGA](https://img.shields.io/badge/ECP5--25K-0%20DSP%20%7C%2063.17%20MHz-1f6feb) ![Dataset](https://img.shields.io/badge/TinyStories-Real%205.84M%20(5%20seeds)-6f42c1) ![ASIC](https://img.shields.io/badge/Sky130%20ASIC-Analytical%20Proxy-d29922)
 
-Runs end-to-end on Windows PowerShell 5.1, CPU-only, 16 GB RAM, MinGW GCC (C99), and Python 3.12.
+End-to-end, reproducible, CPU-only hardware–software co-design study of **MatMul-Free Ternary (`{-1, 0, +1}`) Small Language Models (SLMs)** on **Project Oberon RISC5**, **RISC-V RV32IM**, and **Lattice ECP5-25K FPGAs**.
 
-## Headline Results
+Full manuscript: **[`PAPER_V3_TOP_TIER.md`](PAPER_V3_TOP_TIER.md)** | Contract & Adaptations (#1–#17): **[`SPEC.md`](SPEC.md)**
+
+## Headline Results (Tables 1–13)
 
 | Metric | Baseline (`int8` MAC) | Ternary (`{-1,0,+1}` 2-bit) | Delta / Speedup | Source |
 | :--- | ---: | ---: | ---: | :--- |
-| **Projection Cycles/tok** (v1, `43.81%` sparsity) | 11,005,440 | 7,958,739 | **1.3828×** (`0` `MUL`) | `results/table1_paper.md` |
-| **Projection Cycles/tok** (v2 distilled, `43.55%` sparsity) | 11,005,440 | 7,981,051 | **1.3789×** (`0` `MUL`) | `results/table5_e2e.md` |
-| **End-to-End Cycles/tok** (RISC5, v2 seed 42) | 11,667,900 | 8,643,470 | **1.3499×** | `results/table5_e2e.md` |
-| **RV32IM E2E Cycles/tok** (`MUL=4c` / `MUL=3c`) | 11,667,197 / 10,837,245 | 8,446,200 / 8,402,680 | **1.3814× / 1.2897×** | `results/table6_riscv_vs_risc5.md` |
-| **Model Footprint** | 883,968 B | **294,144 B** | **3.005×** (`4.000×` proj) | `results/model_meta.json` |
-| **Quality (Val PPL, 3 training seeds)** | 1.4007 ± 0.0052 | **1.8759 ± 0.1036** (v1: 5.26) | **-3.38 PPL** vs v1 | `results/table4_quality.md` |
-| **ECP5-25K DSP (`MULT18X18D`)** | 3 | **0** | **-100% DSP** | `results/table2_fpga_area.md` |
-| **ECP5-25K `LUT4` / `FF` / `Fmax`** | 3,035 / 580 / 54.00 MHz | 3,050 / 580 / **63.17 MHz** | **+15 LUT4, +17.0% Fmax** | `results/table2_fpga_area.md` |
+| **Scalar Proj Cycles/tok** (v1 0.88M) | 11,005,440 | 7,958,739 | **1.3828×** (`0 MUL`) | `results/table1_paper.md` |
+| **Scalar E2E Cycles/tok** (v2 0.88M) | 11,667,900 | 8,643,470 | **1.3499×** | `results/table5_e2e.md` |
+| **Ablation Ladder** (v1 RISC5) | 1.0000× | `0.8235×` → `0.8615×` → `1.3828×` | Sparsity drives speedup | `results/table3_ablation.md` |
+| **Scaled 5.84M Real TinyStories PPL** (5 seeds) | 91.03 ± 26.61 | **97.68 ± 26.88** (`42.85%` sp.) | `invalid = 0`, `2.54×` mem | `results/table7_scaled_quality.md` |
+| **SoC `TMAC.x8` Decode E2E** (v3 5.84M) | 75,107,584 | **12,287,836** (`0` proj `MUL`) | **6.1124×** (RV32IM: **6.4202×**) | `results/table9_soc_e2e_kv.md` |
+| **Roofline Intensity** (avg ctx=128) | 1.79 ops/B | **4.30 ops/B** | `3.08×` less weight traffic | `results/table10_roofline_memory_wall.md` |
+| **ECP5-25K Core DSP / LUT4 / Fmax** | 3 / 3,035 / 54.00 MHz | **0 / 3,050 / 63.17 MHz** | **-100% DSP, +17.0% Fmax** | `results/table2_fpga_area.md` |
+| **ECP5-25K Full SoC (`DP16KD=2`)** | — | `3,607 LUT4, 607 FF, 0 DSP` | RV32IM: `3,397 LUT4, 1,082 FF` | `results/table11_riscv_vs_risc5_soc.md` |
+| **RTL Lockstep Equivalence** (Icarus 14.0) | — | 147 retired instructions | **0 mismatches** | `results/lockstep_report.json` |
+| **130nm Energy / EDP** (*Analytical Proxy*) | 10,624.2 nJ | **2,830.6 nJ** (`tern_2b_L8_tmac`) | **3.75× E / 63.2× EDP** | `results/table13_asic_energy.md` |
 
-## Claim Boundaries & Limitations
-- **Ablation insight (`results/table3_ablation.md`):** On scalar RISC5, eliminating `MUL` alone (`ternary_unpacked_branchless`) is **slower (`0.8235×`)**; net speedup comes from **2-bit packing (`0.8615×`) + sparsity zero-skipping (`1.3828×`)**.
-- **Execution boundary:** Cycle counts come from hand-encoded **RISC5 machine-code streams** stepped through patched `oberon-risc-emu/src/risc.c` (fixed latency model). Area/`Fmax` numbers come from **Yosys `0.72+141` + `nextpnr-ecp5`** on Lattice ECP5-25K (clean-room `RISC5.v` subset, `--lpf-allow-unconstrained`). RV32IM counts come from a deterministic semantic runner (`runtime/rv32im_cycle_runner.c`).
-- **Dataset & scale:** `synthetic_tinystories(n=2000)` (`fallback_used: true`), BPE `vocab_size=340`, `883,968` params.
-- **Determinism:** Cycle counts are deterministic across inference seeds (`42, 43, 44`) under fixed weights; training-seed variance (`42, 43, 44`) is reported for quality/PPL.
-
-## Reproduce End-to-End
+## Quickstart (Windows PowerShell / Linux / Docker)
 
 ```powershell
-# Full pipeline
-powershell -ExecutionPolicy Bypass -File .\reproduce.ps1
-
-# Fast re-validation skipping heavy training/distillation/synthesis steps
-powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -SkipTrain -SkipDistill -SkipFpga
+# Windows PowerShell (full or selective)
+powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -SkipTrain -SkipDistill -SkipV3Train -SkipFpga -SkipAsic
+powershell -ExecutionPolicy Bypass -File .\validate.ps1
+powershell -ExecutionPolicy Bypass -File .\verif\validate_lockstep.ps1
+powershell -ExecutionPolicy Bypass -File .\fpga\validate_fpga.ps1
 ```
 
-Available switches on `reproduce.ps1`: `-SkipTrain`, `-SkipDistill`, `-SkipE2E`, `-SkipRiscv`, `-SkipFpga`.
+```bash
+# Linux / WSL2 / Docker
+docker build -t risc5-ternary-slm . && docker run --rm risc5-ternary-slm
+./reproduce.sh --skip-train --skip-distill --skip-v3-train --skip-fpga --skip-asic
+```
 
-## Key Artifacts
-- Manuscript draft: [`PAPER_DRAFT.md`](PAPER_DRAFT.md)
-- Frozen experimental contract & adaptations (#1–#12): [`SPEC.md`](SPEC.md)
-- Emulator patch: [`emulator/profiling.patch`](emulator/profiling.patch)
-- Tables: `results/table1_paper.md` through `results/table6_riscv_vs_risc5.md`
-- CSVs: `results/summary.csv`, `results/summary_ablation.csv`, `results/summary_e2e.csv`, `results/summary_rv32im.csv`, `results/area_report.csv`
+## Claim Boundaries
+- **Dataset:** v1/v2 (`0.88M`) use synthetic fallback (`fallback_used: true`); v3 (`5.84M`) uses real `TinyStories-valid.txt` (`fallback_used: false`).
+- **FPGA vs. ASIC:** Table 2, 11, 12 area/DSP counts are **real Yosys `synth_ecp5` measurements**; Table 13 ASIC values are **explicitly labeled analytical 130nm proxies** (OpenROAD/Sky130 `BLOCKED` in WSL2).
+- **Upstream PR Packs:** Standalone, weight-free bundles ready under `upstream_prs/` (`pdewacht_oberon_risc_emu`, `sifferman_ternip`, `matmulfreelm_bitnet`, `awesome_lists`).
