@@ -28,9 +28,10 @@ def ternary_packed_matvec_kernel(
     BLOCK_K: tl.constexpr,
 ):
     """Unpacks 2-bit {-1, 0, +1} weights (00->0, 01->+1, 10->-1) in registers
-    and accumulates using predicated add/sub (no FP multiply on weights)."""
+    and accumulates into a 1D vector block, then reduces once with tl.sum
+    to produce a true scalar compatible with scalar tl.store(y_ptr + row, total)."""
     row = tl.program_id(0)
-    acc = tl.zeros((1,), dtype=tl.float32)
+    acc = tl.zeros((BLOCK_K,), dtype=tl.float32)
     row_off = row * K_packed
 
     for k0 in range(0, K_packed, BLOCK_K):
@@ -45,9 +46,10 @@ def ternary_packed_matvec_kernel(
             xv = tl.load(x_ptr + kx, mask=mask_x, other=0.0).to(tl.float32)
             pos = tl.where(code == 1, xv, 0.0)
             neg = tl.where(code == 2, xv, 0.0)
-            acc += tl.sum(pos - neg, axis=0)
+            acc += (pos - neg)
 
-    tl.store(y_ptr + row, acc)
+    total = tl.sum(acc, axis=0)
+    tl.store(y_ptr + row, total)
 
 
 def bench_fn(fn, warmup: int = 20, iters: int = 100) -> float:
@@ -65,6 +67,7 @@ def main() -> None:
     dev = torch.cuda.get_device_name(0)
     M, K = 1024, 256  # v3 SLM d_ff x d_model shape
     K_packed = K // 4
+    ops = 2 * M * K
 
     x_fp16 = torch.randn(K, device="cuda", dtype=torch.float16)
     w_fp16 = torch.randn(M, K, device="cuda", dtype=torch.float16)
@@ -72,36 +75,69 @@ def main() -> None:
     w_packed = torch.randint(0, 256, (M, K_packed), device="cuda", dtype=torch.uint8)
     y_out = torch.empty(M, device="cuda", dtype=torch.float32)
 
-    t_fp16 = bench_fn(lambda: torch.mv(w_fp16, x_fp16))
-    t_int8 = bench_fn(lambda: torch.mv(w_int8.to(torch.float16), x_fp16))
-    t_tern = bench_fn(lambda: ternary_packed_matvec_kernel[(M,)](x_fp16, w_packed, y_out, M, K_packed, BLOCK_K=32))
-
-    # Dump PTX summary for ternary kernel if available
-    ptx_info = "N/A"
-    try:
-        compiled = ternary_packed_matvec_kernel.cache[0]
-        key = next(iter(compiled))
-        ptx_txt = compiled[key].asm.get("ptx", "")
-        ptx_info = {
-            "add_sub": ptx_txt.count("add.") + ptx_txt.count("sub."),
-            "mul_fma": ptx_txt.count("mul.") + ptx_txt.count("fma."),
-            "selp": ptx_txt.count("selp."),
-            "ld": ptx_txt.count("ld."),
-        }
-    except Exception as exc:
-        ptx_info = f"unavailable: {exc}"
-
-    ops = 2 * M * K
     res = {
-        "source": "measured_gpu",
+        "source": "measured_gpu_colab_t4",
         "device": dev,
         "shape": [M, K],
-        "fp16_mv": {"ms": round(t_fp16 * 1e3, 4), "gops": round(ops / t_fp16 / 1e9, 2), "bytes": M * K * 2 + K * 2, "bw_gbs": round((M * K * 2 + K * 2) / t_fp16 / 1e9, 2)},
-        "int8_deq_mv": {"ms": round(t_int8 * 1e3, 4), "gops": round(ops / t_int8 / 1e9, 2), "bytes": M * K + K * 2, "bw_gbs": round((M * K + K * 2) / t_int8 / 1e9, 2)},
-        "ternary_2b_mv": {"ms": round(t_tern * 1e3, 4), "gops": round(ops / t_tern / 1e9, 2), "bytes": M * K_packed + K * 2, "bw_gbs": round((M * K_packed + K * 2) / t_tern / 1e9, 2)},
-        "ternary_ptx_counts": ptx_info,
+        "ops": ops,
+        "fp16_mv": None,
+        "int8_deq_mv": None,
+        "ternary_2b_mv": None,
+        "ternary_ptx_counts": "N/A",
+        "triton_error": None,
     }
-    Path("results/gpu_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+
+    try:
+        t_fp16 = bench_fn(lambda: torch.mv(w_fp16, x_fp16))
+        bytes_fp16 = M * K * 2 + K * 2 + M * 2
+        res["fp16_mv"] = {
+            "ms": round(t_fp16 * 1e3, 4),
+            "gops": round(ops / t_fp16 / 1e9, 2),
+            "bytes": bytes_fp16,
+            "ai_ops_per_byte": round(ops / bytes_fp16, 4),
+            "bw_gbs": round(bytes_fp16 / t_fp16 / 1e9, 2),
+        }
+
+        t_int8 = bench_fn(lambda: torch.mv(w_int8.to(torch.float16), x_fp16))
+        bytes_int8 = M * K + K * 2 + M * 2
+        res["int8_deq_mv"] = {
+            "ms": round(t_int8 * 1e3, 4),
+            "gops": round(ops / t_int8 / 1e9, 2),
+            "bytes": bytes_int8,
+            "ai_ops_per_byte": round(ops / bytes_int8, 4),
+            "bw_gbs": round(bytes_int8 / t_int8 / 1e9, 2),
+        }
+
+        t_tern = bench_fn(lambda: ternary_packed_matvec_kernel[(M,)](x_fp16, w_packed, y_out, M, K_packed, BLOCK_K=32))
+        bytes_tern = M * K_packed + K * 2 + M * 4
+        res["ternary_2b_mv"] = {
+            "ms": round(t_tern * 1e3, 4),
+            "gops": round(ops / t_tern / 1e9, 2),
+            "bytes": bytes_tern,
+            "ai_ops_per_byte": round(ops / bytes_tern, 4),
+            "bw_gbs": round(bytes_tern / t_tern / 1e9, 2),
+        }
+
+        try:
+            compiled = ternary_packed_matvec_kernel.cache[0]
+            key = next(iter(compiled))
+            ptx_txt = compiled[key].asm.get("ptx", "")
+            res["ternary_ptx_counts"] = {
+                "add": ptx_txt.count("add."),
+                "sub": ptx_txt.count("sub."),
+                "mul": ptx_txt.count("mul."),
+                "fma": ptx_txt.count("fma."),
+                "selp": ptx_txt.count("selp."),
+                "ld": ptx_txt.count("ld."),
+            }
+        except Exception as exc:
+            res["ternary_ptx_counts"] = f"unavailable: {exc}"
+    except Exception as exc:
+        res["triton_error"] = f"{type(exc).__name__}: {exc}"
+
+    out_path = Path("results/triton_results_t4.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))
 
 
