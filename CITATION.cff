@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or artifact, please cite it as below."
+title: "Multiplier-Free Ternary Projections on Minimal Non-Pipelined ISAs: Cycle-Accurate Emulation, Lockstep RTL Verification, and FPGA/GPU Co-Design Characterization"
+version: 3.1.0
+date-released: "2026-12-29"
+repository-code: "https://github.com/satvikjoshi139-lab/risc5-ternary-slm-codesign"
+authors:
+  - family-names: Joshi
+    given-names: Satvik
+    affiliation: "KIIT University"
+keywords:
+  - ternary quantization
+  - MatMul-free LLM
+  - RISC5
+  - Project Oberon
+  - RV32IM
+  - hardware-software co-design
+  - FPGA synthesis
+  - GPU roofline
+license: MIT

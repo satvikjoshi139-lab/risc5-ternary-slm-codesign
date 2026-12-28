@@ -1,0 +1,5 @@
+Eliminating MUL alone slows scalar RISC5 ternary inference down (0.8235x).
+2-bit packing plus sparsity zero-skip recovers 1.38x scalar and 6.11x SoC speedup.
+RTL lockstep confirms 0 mismatches across 147 instructions in Icarus Verilog 14.0.
+ECP5 ternary datapath cuts DSPs 3 to 0 (+15 LUT4, +17.0% post-PnR Fmax).
+Measured Tesla T4 CUDA ternary kernel is 2.56x faster than FP16 with zero FMA ops.
