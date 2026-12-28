@@ -43,11 +43,35 @@ It should **not** be interpreted as the isolated effect of MatMul-free arithmeti
 ## Reproduce End-to-End
 
 ```powershell
-# Full pipeline: train -> build & benchmark -> validate -> collect summary/table1
+# Full pipeline: train -> build & benchmark -> validate -> collect -> optional FPGA synth
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1
 
 # Re-run benchmark, validation, and results collection using existing checkpoints
-powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -SkipTrain
+powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -SkipTrain -SkipFpga
+```
+
+## Phase 4: FPGA Area & Timing Co-Design (Lattice ECP5)
+
+Cycle counts come from the instrumented emulator (**Phase 3**); area and Fmax numbers come from **Yosys `0.72+141` (`synth_ecp5`) + `nextpnr-ecp5` (`0.11.1-247-g1d2a4934`)** for Lattice ECP5-25K (`CABGA381`, 25 MHz target, `--lpf-allow-unconstrained`, OSS CAD Suite `2026-12-28`). No physical FPGA board is required.
+
+| Core | LUT4 | FF | BRAM (DP16KD) | DSP (MULT18X18D) | Total Cells | Fmax (MHz) | Notes |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `top_baseline` | 3,035 | 580 | 0 | **3** | 4,703 | 54.00 | RISC5 subset + 32-bit signed MAC (DSP) |
+| `top_ternary` | 3,050 | 580 | 0 | **0** | 4,720 | **63.17** | RISC5 subset + 2-bit `{-1,0,+1}` ADD/SUB/skip (0 DSP) |
+
+The ternary datapath **eliminates all 3 `MULT18X18D` DSP multipliers** at the cost of only **+15 additional `LUT4`s (+0.49%)** and **0 extra flip-flops**, while increasing post-place-and-route **`Fmax` by +17.0%** (`54.00 → 63.17 MHz`).
+
+- `fpga/vendor/RISC5.v`: minimal faithful 32-bit Project Oberon RISC5 decode/execute subset matching `risc.c` encodings (clean-room MIT).
+- `fpga/baseline_mac_unit.v`: signed 32-bit MAC datapath targeting ECP5 `MULT18X18D` DSP blocks.
+- `fpga/ternary_proj_unit.v`: 2-bit packed `{-1, 0, +1}` unpacker + conditional `ADD`/`SUB`/skip accumulator (zero multipliers, zero DSP).
+- `fpga/top_baseline.v` & `fpga/top_ternary.v`: matched top-level wrappers.
+- Scripts: `fpga/setup_tools.ps1` (fetches portable Windows x64 OSS CAD Suite), `fpga/synth.ps1`, `fpga/validate_fpga.ps1`.
+- Artifacts: `results/area_report.csv`, `results/table2_fpga_area.md`, `logs/fpga_synth.log`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\fpga\setup_tools.ps1 -Download   # fetch portable OSS CAD Suite
+powershell -ExecutionPolicy Bypass -File .\fpga\synth.ps1
+powershell -ExecutionPolicy Bypass -File .\fpga\validate_fpga.ps1
 ```
 
 ## Contract & Artifacts

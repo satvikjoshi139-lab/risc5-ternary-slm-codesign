@@ -1,0 +1,19 @@
+Phase 4 Final Summary
+=====================
+Date: 2026-12-28
+OSS CAD Suite Release: 2026-12-28 (oss-cad-suite-windows-x64-20261228.tgz)
+Yosys: Yosys 0.72+141 (git sha1 af1f8ac0d, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+nextpnr-ecp5: nextpnr-0.11.1-247-g1d2a4934 (ECP5-25K CABGA381, 25 MHz, --lpf-allow-unconstrained)
+
+Area & Timing Results (Lattice ECP5):
+- top_baseline: LUT4=3035, FF=580, DP16KD=0, MULT18X18D=3, Cells=4703, Fmax=54.00 MHz
+- top_ternary:  LUT4=3050, FF=580, DP16KD=0, MULT18X18D=0, Cells=4720, Fmax=63.17 MHz
+
+Delta (ternary vs baseline):
+- DSP (MULT18X18D): -3 (-100%)
+- LUT4: +15 (+0.49%)
+- TRELLIS_FF: +0 (0%)
+- Fmax: +9.17 MHz (+17.0%)
+
+Validation: fpga/validate_fpga.ps1 => PASS
+Phase 3 metrics (commit 19df075): untouched.

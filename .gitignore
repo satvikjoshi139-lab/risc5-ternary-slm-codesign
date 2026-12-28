@@ -14,3 +14,7 @@ slm/artifacts/*.pt
 
 # Avoid nested git repo issues; profiling.patch is tracked at emulator/profiling.patch
 emulator/oberon-risc-emu/
+
+# Portable FPGA toolchain (downloadable via fpga/setup_tools.ps1 -Download)
+tools/
+fpga/build/
