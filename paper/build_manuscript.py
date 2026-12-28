@@ -156,6 +156,12 @@ def main() -> None:
         section.bottom_margin = Inches(0.8)
         section.left_margin = Inches(0.85)
         section.right_margin = Inches(0.85)
+        fp = section.footer.paragraphs[0]
+        fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fr = fp.add_run("DOI: https://doi.org/10.5281/zenodo.25727249  |  v3.1  |  Satvik Joshi")
+        fr.font.name = "Times New Roman"
+        fr.font.size = Pt(8.5)
+        fr.font.color.rgb = RGBColor(0x6B, 0x72, 0x80)
 
     # --- TITLE PAGE ---
     tp = doc.add_paragraph()
@@ -272,6 +278,7 @@ def main() -> None:
     md_mirror = [
         f"# {TITLE}\n",
         "**Author:** Satvik Joshi*, KIIT University, Bhubaneswar, India  ",
+        "**DOI:** https://doi.org/10.5281/zenodo.25727249  ",
         "*Corresponding author email: `[corresponding-author@example.edu]`\n",
         f"## Abstract\n\n{ABSTRACT}\n",
         f"**Keywords:** {'; '.join(KEYWORDS)}\n",
@@ -352,7 +359,7 @@ def main() -> None:
     add_heading_tnr(doc, "Declarations", level=1)
     add_body(doc, "CRediT Authorship Contribution Statement: Satvik Joshi — Conceptualization, Methodology, Software, Hardware RTL/Synthesis, Validation, Data Curation, Writing – Original Draft & Review.")
     add_body(doc, "Declaration of Competing Interest: The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.")
-    add_body(doc, "Data and Code Availability: All code, patches, synthetic/real dataset provenance hashes, Colab notebooks, and validation suites are archived at https://github.com/satvikjoshi139-lab/risc5-ternary-slm-codesign (commit 6342670). Zenodo DOI: [DOI placeholder — mint upon archival].")
+    add_body(doc, "Data and Code Availability: All code, patches, synthetic/real dataset provenance hashes, Colab notebooks, and validation suites are archived at https://github.com/satvikjoshi139-lab/risc5-ternary-slm-codesign (commit 6342670). Zenodo DOI: https://doi.org/10.5281/zenodo.25727249.")
     add_body(doc, "Acknowledgements: The author thanks the open-source maintainers of Project Oberon, oberon-risc-emu, YosysHQ OSS CAD Suite, Icarus Verilog, PyTorch, and Triton.")
 
     add_heading_tnr(doc, "References", level=1)

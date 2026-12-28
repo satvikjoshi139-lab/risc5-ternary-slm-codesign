@@ -1,6 +1,7 @@
 # Multiplier-Free Ternary Projections on Minimal Non-Pipelined ISAs: Cycle-Accurate Emulation, Lockstep RTL Verification, and FPGA/GPU Co-Design Characterization
 
 **Author:** Satvik Joshi*, KIIT University, Bhubaneswar, India  
+**DOI:** https://doi.org/10.5281/zenodo.25727249  
 *Corresponding author email: `[corresponding-author@example.edu]`
 
 ## Abstract

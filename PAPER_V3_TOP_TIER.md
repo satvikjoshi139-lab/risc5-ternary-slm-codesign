@@ -1,6 +1,7 @@
 # Hardware–Software Co-Design of MatMul-Free Ternary Small Language Models on Project Oberon RISC5 and RISC-V RV32IM
 
 **Artifact Repository:** `https://github.com/satvikjoshi139-lab/risc5-ternary-slm-codesign`  
+**Zenodo DOI:** `https://doi.org/10.5281/zenodo.25727249`  
 **Emulator Baseline:** `pdewacht/oberon-risc-emu` @ `26c8ac5737c71811803c87ad51f1f0d6e62e71fe`  
 **Real Dataset:** `roneneldan/TinyStories/TinyStories-valid.txt` (SHA-256 `94e431816c4cce81ff71e4408ff8d3bda9a42e8d2663986697c3954288cb38b4`, `fallback_used: false` for v3 5.84M)  
 **FPGA Toolchain:** OSS CAD Suite `2026-12-28` (`Yosys 0.72+141`, `nextpnr-ecp5 0.11.1-247-g1d2a4934`, `Icarus Verilog 14.0`)

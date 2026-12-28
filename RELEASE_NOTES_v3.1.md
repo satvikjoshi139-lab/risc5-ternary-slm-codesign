@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-29  
 **Base Verified Commit:** `6342670` (`https://github.com/satvikjoshi139-lab/risc5-ternary-slm-codesign`)  
-**Zenodo DOI:** `[DOI placeholder — mint upon archival]`
+**Zenodo DOI:** [`10.5281/zenodo.25727249`](https://doi.org/10.5281/zenodo.25727249)
 
 ## Summary of Phases (1 → 7c)
 - **Phase 1–3 (`eb7a3a3`, `19df075`):** Frozen `SPEC.md`, patched `pdewacht/oberon-risc-emu` (`26c8ac5737c71811803c87ad51f1f0d6e62e71fe`), `0.88M`-param toy SLM (`synthetic_tinystories`), 2-bit packed ternary export (`invalid = 0`), projection-only RISC5 comparison (`1.3828×`, `0 MUL`, `3.005×` compression).

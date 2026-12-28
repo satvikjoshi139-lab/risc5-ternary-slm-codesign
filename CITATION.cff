@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or artifact, please cite it as below."
 title: "Multiplier-Free Ternary Projections on Minimal Non-Pipelined ISAs: Cycle-Accurate Emulation, Lockstep RTL Verification, and FPGA/GPU Co-Design Characterization"
 version: 3.1.0
+doi: 10.5281/zenodo.25727249
 date-released: "2026-12-29"
 repository-code: "https://github.com/satvikjoshi139-lab/risc5-ternary-slm-codesign"
 authors:

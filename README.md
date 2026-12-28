@@ -1,11 +1,11 @@
 # risc5-ternary-slm-codesign
 
-![Release](https://img.shields.io/badge/release-v3.1-0969da) ![Validation](https://img.shields.io/badge/validate.ps1-PASS-1a7f37) ![Lockstep](https://img.shields.io/badge/RTL%20Lockstep-0%20mismatches%20%2F%20147%20steps-1a7f37) ![FPGA](https://img.shields.io/badge/ECP5--25K-0%20DSP%20%7C%2063.17%20MHz-1f6feb) ![GPU](https://img.shields.io/badge/Tesla%20T4-CUDA%202.56x%20vs%20FP16-76b900) ![Dataset](https://img.shields.io/badge/TinyStories-Real%205.84M%20(5%20seeds)-6f42c1)
+![Release](https://img.shields.io/badge/release-v3.1-0969da) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25727249.svg)](https://doi.org/10.5281/zenodo.25727249) ![Validation](https://img.shields.io/badge/validate.ps1-PASS-1a7f37) ![Lockstep](https://img.shields.io/badge/RTL%20Lockstep-0%20mismatches%20%2F%20147%20steps-1a7f37) ![FPGA](https://img.shields.io/badge/ECP5--25K-0%20DSP%20%7C%2063.17%20MHz-1f6feb) ![GPU](https://img.shields.io/badge/Tesla%20T4-CUDA%202.56x%20vs%20FP16-76b900) ![Dataset](https://img.shields.io/badge/TinyStories-Real%205.84M%20(5%20seeds)-6f42c1)
 
 End-to-end, reproducible hardware–software co-design study of **MatMul-Free Ternary (`{-1, 0, +1}`) Small Language Models (SLMs)** on **Project Oberon RISC5**, **RISC-V RV32IM**, **Lattice ECP5-25K FPGAs**, and **NVIDIA Tesla T4 GPU**.
 
 **ScienceDirect Manuscript:** [`paper/SCIENCEDIRECT_MANUSCRIPT_v3_1.docx`](paper/SCIENCEDIRECT_MANUSCRIPT_v3_1.docx) ([MD mirror](paper/SCIENCEDIRECT_MANUSCRIPT_v3_1.md) | [Cover Letter](paper/cover_letter_draft.md) | [Highlights](paper/highlights.txt))  
-**Release Notes:** [`RELEASE_NOTES_v3.1.md`](RELEASE_NOTES_v3.1.md) | **Citation:** [`CITATION.cff`](CITATION.cff) | **Zenodo DOI:** `[DOI placeholder]`  
+**Release Notes:** [`RELEASE_NOTES_v3.1.md`](RELEASE_NOTES_v3.1.md) | **Citation:** [`CITATION.cff`](CITATION.cff) | **Zenodo DOI:** [`10.5281/zenodo.25727249`](https://doi.org/10.5281/zenodo.25727249)  
 **Draft v3:** [`PAPER_V3_TOP_TIER.md`](PAPER_V3_TOP_TIER.md) | **Contract (#1–#21):** [`SPEC.md`](SPEC.md)
 
 ## Headline Results (Tables 1–13)
